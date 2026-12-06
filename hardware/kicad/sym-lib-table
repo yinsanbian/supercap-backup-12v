@@ -1,0 +1,6 @@
+(sym_lib_table
+  (version 7)
+
+  (lib (name "supercap_backup") (type "KiCad") (uri "${KIPRJMOD}/libs/supercap_backup.kicad_sym") (options "") (descr ""))
+  (lib (name "supercap_powerfet") (type "KiCad") (uri "${KIPRJMOD}/libs/supercap_powerfet.kicad_sym") (options "") (descr ""))
+  (lib (name "supercap_interlock") (type "KiCad") (uri "${KIPRJMOD}/libs/supercap_interlock.kicad_sym") (options "") (descr "")))

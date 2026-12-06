@@ -1,0 +1,118 @@
+(footprint "CAP-TH_BD10.0-P5.00-D0.6-FD"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "CAP-TH_BD10.0-P5.00-D0.6-FD")
+	(property "Reference" "REF**"
+		(at 0 -2.3 0)
+		(layer "F.SilkS")
+		(uuid "ef6521c2-20d4-4349-8181-24448af7574c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "CAP-TH_BD10.0-P5.00-D0.6-FD"
+		(at 0 2.3 0)
+		(layer "F.Fab")
+		(uuid "16fd000a-bec2-47e2-9f9a-8e002d4a54bd")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "10e395cd-08e0-46d6-bdf3-23384abe72fc")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d9b19e64-0b82-444d-93d5-ea4e07be39cb")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -3.45 -0.95)
+		(end 3.45 0.95)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "e8c0b9ea-fe4e-41e2-aa9e-396e625fb0ba")
+	)
+	(fp_circle
+		(center -3.85 0)
+		(end -3.7 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "75a6bedc-47b3-45ab-ab8b-2eabed98da22")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 5.5 0)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "c10f52fa-81f5-4579-87bd-eb287adb7f37")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 5.25 0)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "a004b356-229b-4db7-8db4-389388cbc093")
+	)
+	(pad "1" thru_hole circle
+		(at -2.5 0)
+		(size 1.6 1.6)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "b152cd77-77d6-406c-baae-c59de4609717")
+	)
+	(pad "2" thru_hole circle
+		(at 2.5 0)
+		(size 1.6 1.6)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "2eb70941-3da6-404e-aca5-113a422ddabc")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/libs/3dmodels/supercap/CAP-TH_BD10.0-P5.00-D0.6-FD.step"
+    (offset (xyz 0 0 8.12))
+    (scale (xyz 1 1 1))
+    (rotate (xyz 0 0 0)))
+)

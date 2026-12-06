@@ -1,0 +1,1 @@
+`test_control.c`执行生产控制核心的状态迁移、保护边界、复位/清除、回绕和随机不变量；`test_measurements.c`检查实际分压、VREFINT、NTC、电流、无效采样与校准/新鲜度门控。执行入口为仓库根目录的`python firmware/tools/build.py --test`，证据在`../build/test-results.json`和`../build/host/control-sil-result.json`。

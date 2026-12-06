@@ -1,0 +1,2 @@
+J6 HRO TYPE-C-31-M-12 visualization model. Source: RoyalBlue54L Feather, Lords Boards; as bundled by the KiCad project in demos/royalblue54L_feather/lib/3dmodels/Connector_USB.3dshapes with KiCad 10.0.8. The STEP payload is unmodified. Source project: https://github.com/LordsBoards/RoyalBlue54L-Feather-Hardware
+License: CERN-OHL-P-2.0, see LICENSE-RoyalBlue54L.txt. See HRO drawing TYPE-C-31-M-12 dated 2020-12-08 for control dimensions.

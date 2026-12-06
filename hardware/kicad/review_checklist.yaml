@@ -1,0 +1,487 @@
+# G0–G7 评审核对表
+# 自动项由 audit/drc/export/jlc 结果填充；人工项请把 status 改为 pass/fail/waived
+# 并填写 evidence。BLOCKER 不允许 waived；MAJOR waived 必须有理由/批准人。
+version: 1
+project: "supercap-backup"
+gates:
+  - id: G0
+    name: "需求与等级"
+    items:
+      - id: G0-01
+        category: "依据"
+        check: "图纸/配置写明性能规范编号、版本与等级"
+        criterion: "写明 IPC-6012F Class 2 或 Class 3，不得只写“按 IPC 标准”"
+        severity: BLOCKER
+        method: manual
+        status: todo
+        evidence: ""
+        fix: "在制造说明/采购文件中写 IPC-6012F Class X"
+      - id: G0-02
+        category: "安规"
+        check: "安规产品单独核算爬电距离"
+        criterion: "按 GB 4943.1-2022/IEC 62368-1 查表；不得用电气间隙代替"
+        severity: BLOCKER
+        method: manual
+        status: todo
+        evidence: ""
+        fix: "补爬电距离计算/认证意见"
+      - id: G0-03
+        category: "叠层"
+        check: "叠层与阻抗目标已定义"
+        criterion: "层数/板厚/铜厚/介质/εr；目标阻抗+公差+参考层"
+        severity: MAJOR
+        method: mixed
+        auto_check: [BRD-004, BRD-017]
+        status: todo
+        evidence: ""
+        fix: "填 stackup/impedance；用板厂叠层表"
+      - id: G0-04
+        category: "机械"
+        check: "机械/接口约束明确"
+        criterion: "板框、安装孔、连接器、限高、拼板方式"
+        severity: MAJOR
+        method: mixed
+        auto_check: [BRD-001, BRD-002]
+        status: todo
+        evidence: ""
+        fix: "补机械图/接口定义；闭合板框并核对尺寸"
+      - id: G0-05
+        category: "板厂"
+        check: "板厂 profile 与订单选项确定"
+        criterion: "嘉立创标准/进阶/HDI；层数/铜厚/表面处理/阻焊颜色"
+        severity: MAJOR
+        method: manual
+        status: todo
+        evidence: ""
+        fix: "核对嘉立创当期能力页并记录订单选项"
+
+  - id: G1
+    name: "原理图与封装"
+    items:
+      - id: G1-01
+        category: "ERC"
+        check: "ERC 0 error"
+        criterion: "kicad-cli sch erc 或 GUI ERC；error=0"
+        severity: BLOCKER
+        method: auto
+        auto_check: [ERC]
+        status: todo
+        evidence: ""
+        fix: "修 ERC；不要批量 exclude"
+      - id: G1-02
+        category: "网表"
+        check: "网表与 PCB 一致"
+        criterion: "DRC --schematic-parity；或网表对比无差异"
+        severity: BLOCKER
+        method: auto
+        auto_check: [DRC]
+        status: todo
+        evidence: ""
+        fix: "从原理图 Update PCB；核对封装/网络"
+      - id: G1-03
+        category: "封装"
+        check: "封装/引脚映射核对"
+        criterion: "每个封装焊盘号、引脚号、极性、courtyard、3D 模型核对"
+        severity: BLOCKER
+        method: manual
+        status: todo
+        evidence: ""
+        fix: "按器件手册逐个核对；记录封装来源"
+      - id: G1-04
+        category: "焊盘"
+        check: "焊盘密度等级选择"
+        criterion: "通用板 Level B；高可靠 Level A；Level C 仅必要时"
+        severity: MAJOR
+        method: manual
+        status: todo
+        evidence: ""
+        fix: "按 IPC-7351B 重生成/核对焊盘"
+      - id: G1-05
+        category: "连接"
+        check: "无未连接引脚/悬空网络"
+        criterion: "DRC unconnected=0；NC 引脚已标记"
+        severity: BLOCKER
+        method: auto
+        auto_check: [DRC]
+        status: todo
+        evidence: ""
+        fix: "连完网络或明确 NC"
+
+  - id: G2
+    name: "叠层与规则"
+    items:
+      - id: G2-01
+        category: "叠层"
+        check: "层数/叠层与配置一致"
+        criterion: "铜层数、层序、总厚与 pcb_layout.yaml 一致"
+        severity: BLOCKER
+        method: auto
+        auto_check: [BRD-003, BRD-004, BRD-017]
+        status: todo
+        evidence: ""
+        fix: "改 Board Setup 或配置，保持一致"
+      - id: G2-02
+        category: "netclass"
+        check: "netclass 覆盖电源/高压/差分"
+        criterion: "Default/Power/HV/Diff 存在；关键网络有 pattern"
+        severity: MAJOR
+        method: auto
+        auto_check: [BRD-005, BRD-019]
+        status: todo
+        evidence: ""
+        fix: "在 Board Setup 建 netclass/pattern；核对配置网络名"
+      - id: G2-03
+        category: "规则"
+        check: ".kicad_dru 已生成且语法通过"
+        criterion: "Board Setup → Custom Rules → Check rule syntax 无错误"
+        severity: MAJOR
+        method: mixed
+        auto_check: [BRD-005]
+        status: todo
+        evidence: ""
+        fix: "重跑 rules；修语法错误"
+      - id: G2-04
+        category: "间距"
+        check: "电压间距按峰值取段"
+        criterion: "查表 4-1/2221C；AC 先乘 1.414；HV netclass clearance 正确"
+        severity: BLOCKER
+        method: mixed
+        auto_check: [BRD-020]
+        status: todo
+        evidence: ""
+        fix: "提高 HV clearance；安规爬电另算"
+      - id: G2-05
+        category: "载流"
+        check: "配置的载流路径按成品铜厚下限核算"
+        criterion: "IPC-2152 查图/公式；留 15%–20% 余量；通常覆盖 ≥2 A 路径"
+        severity: BLOCKER
+        method: auto
+        auto_check: [BRD-006]
+        status: todo
+        evidence: ""
+        fix: "加宽/铺铜/并联过孔"
+      - id: G2-06
+        category: "阻抗"
+        check: "阻抗目标/公差/附连板明确"
+        criterion: "目标值+公差+参考层+TDR；写入制造说明"
+        severity: MAJOR
+        method: manual
+        status: todo
+        evidence: ""
+        fix: "填 impedance/制造说明；与板厂确认"
+
+  - id: G3
+    name: "布局"
+    items:
+      - id: G3-01
+        category: "分区"
+        check: "功能分区/信号流向"
+        criterion: "电源/数字/模拟/接口/射频分区；输入输出远离"
+        severity: MAJOR
+        method: manual
+        status: todo
+        evidence: ""
+        fix: "按功能分区重摆"
+      - id: G3-02
+        category: "接口"
+        check: "连接器靠边、TVS 紧邻"
+        criterion: "连接器按机械图；TVS/ESD ≤5 mm"
+        severity: MAJOR
+        method: manual
+        status: todo
+        evidence: ""
+        fix: "移 TVS/连接器；缩短泄放路径"
+      - id: G3-03
+        category: "去耦"
+        check: "去耦电容紧贴电源引脚"
+        criterion: "≤3 mm；地端过孔紧贴焊盘；100nF/10µF/100µF 分级"
+        severity: MAJOR
+        method: manual
+        status: todo
+        evidence: ""
+        fix: "移电容/过孔；按电源引脚重排"
+      - id: G3-04
+        category: "晶振"
+        check: "晶振包地/远离热源"
+        criterion: "紧贴引脚；下方无信号；周围地孔；远离热源"
+        severity: MAJOR
+        method: manual
+        status: todo
+        evidence: ""
+        fix: "加包地/地孔；移热源"
+      - id: G3-05
+        category: "热/机械"
+        check: "热/机械布局"
+        criterion: "功率器件分散/靠边；热敏远离；重器件靠固定边；高器件不夹低器件"
+        severity: MAJOR
+        method: manual
+        status: todo
+        evidence: ""
+        fix: "按热/振动/贴片要求重排"
+      - id: G3-06
+        category: "板边"
+        check: "板边/定位孔间距"
+        criterion: "器件距板边 >5 mm（含 V-CUT）；定位孔到器件/焊盘 ≥1.5 mm（项目更严取严）"
+        severity: MAJOR
+        method: mixed
+        auto_check: [BRD-009, BRD-013]
+        status: todo
+        evidence: ""
+        fix: "移器件/孔；按项目规范取严"
+
+  - id: G4
+    name: "布线"
+    items:
+      - id: G4-01
+        category: "角度"
+        check: "无 90°/锐角/回头线/不必要换层"
+        criterion: "45° 或圆弧；相邻信号层正交"
+        severity: MAJOR
+        method: auto
+        auto_check: [BRD-018]
+        status: todo
+        evidence: ""
+        fix: "改 45°/圆弧；删回头线"
+      - id: G4-02
+        category: "回流"
+        check: "高速回流路径连续"
+        criterion: "不跨平面分割/开槽；换层就近地过孔；高速过孔 ≤2"
+        severity: BLOCKER
+        method: manual
+        status: todo
+        evidence: ""
+        fix: "改参考平面/布线；跨分割加桥接并验证"
+      - id: G4-03
+        category: "差分"
+        check: "差分对对称/等距/等长"
+        criterion: "对内长度差 ≤5 mil；间距偏差 ≤10%；不单根打孔"
+        severity: MAJOR
+        method: auto
+        auto_check: [BRD-014]
+        status: todo
+        evidence: ""
+        fix: "调等长/间距；两根一起换层"
+      - id: G4-04
+        category: "等长"
+        check: "等长按器件手册时序预算"
+        criterion: "DDR DQ/DQS/DM ±25 mil；地址/控制 vs 时钟 ±50 mil；以手册为准"
+        severity: MAJOR
+        method: mixed
+        auto_check: [BRD-014]
+        status: todo
+        evidence: ""
+        fix: "按手册重算/重绕"
+      - id: G4-05
+        category: "电源地"
+        check: "电源/地分割不切断回流"
+        criterion: "分割宽度按电位差；模拟/数字地按手册；能回答“回流从哪走”"
+        severity: MAJOR
+        method: manual
+        status: todo
+        evidence: ""
+        fix: "改分割/加桥接；按器件手册"
+      - id: G4-06
+        category: "铺铜"
+        check: "无孤岛铜/铜面积均衡"
+        criterion: "孤岛删除或接地；各层差异 <20%（最大 <30%）"
+        severity: MAJOR
+        method: auto
+        auto_check: [BRD-015, BRD-016]
+        status: todo
+        evidence: ""
+        fix: "删孤岛/补平衡铜/重填"
+
+  - id: G5
+    name: "焊盘/过孔/HDI"
+    items:
+      - id: G5-01
+        category: "焊盘"
+        check: "焊盘按 IPC-7351B 等级生成"
+        criterion: "通用 Level B；高可靠 Level A；不混用 0402/0603"
+        severity: MAJOR
+        method: manual
+        status: todo
+        evidence: ""
+        fix: "重生成/核对焊盘"
+      - id: G5-02
+        category: "BGA/QFN"
+        check: "BGA/QFN 焊盘核对器件手册"
+        criterion: "BGA 球径 70%–80%；QFN 散热焊盘按手册"
+        severity: MAJOR
+        method: manual
+        status: todo
+        evidence: ""
+        fix: "按手册改焊盘/钢网"
+      - id: G5-03
+        category: "厚径比"
+        check: "厚径比 ≤8:1"
+        criterion: "板厚/成品孔径；超过需板厂确认"
+        severity: BLOCKER
+        method: auto
+        auto_check: [BRD-007]
+        status: todo
+        evidence: ""
+        fix: "增大孔径/减板厚；板厂确认"
+      - id: G5-04
+        category: "环宽/孔距"
+        check: "环宽/孔到孔达标"
+        criterion: "环宽 ≥0.15 mm（推荐）；孔到孔 ≥0.30 mm"
+        severity: BLOCKER
+        method: auto
+        auto_check: [BRD-007, BRD-008]
+        status: todo
+        evidence: ""
+        fix: "增大环宽/移孔"
+      - id: G5-05
+        category: "特殊工艺"
+        check: "塞孔/填平/背钻明确"
+        criterion: "BGA/散热焊盘塞孔+填平；背钻层/残端/孔径写入图纸"
+        severity: MAJOR
+        method: manual
+        status: todo
+        evidence: ""
+        fix: "补制造说明/图纸标注"
+      - id: G5-06
+        category: "HDI"
+        check: "HDI 结构选型正确"
+        criterion: "IPC-2226 Type/1+N+1/2+N+2；不过度设计"
+        severity: MAJOR
+        method: manual
+        status: todo
+        evidence: ""
+        fix: "按 BGA pitch/逃逸能力选型"
+
+  - id: G6
+    name: "DFM/DRC"
+    items:
+      - id: G6-01
+        category: "线宽/间距"
+        check: "线宽/间距在嘉立创 profile 内"
+        criterion: "1–2 层 1 oz 0.10/0.10；多层 0.09/0.09；低于推荐值按 MAJOR，低于绝对能力按 BLOCKER；仅 BGA/WLCSP 焊盘区内扇出可按 0.075"
+        severity: MAJOR
+        method: auto
+        auto_check: [BRD-022]
+        status: todo
+        evidence: ""
+        fix: "加宽/拉开；只在 BGA 扇出用细线"
+      - id: G6-02
+        category: "阻焊桥"
+        check: "阻焊桥 ≥0.10 mm（黑白 ≥0.13）"
+        criterion: "按公式 B=P-(W+2E)；不足改 NSMD/群组开窗"
+        severity: BLOCKER
+        method: manual
+        status: todo
+        evidence: ""
+        fix: "改 NSMD/群组开窗；钢网减薄"
+      - id: G6-03
+        category: "丝印"
+        check: "丝印字高/线宽/不压焊盘"
+        criterion: "字高 ≥1.0 mm；线宽 ≥0.15 mm；焊盘到丝印 ≥0.15 mm"
+        severity: MAJOR
+        method: mixed
+        auto_check: [BRD-010]
+        status: todo
+        evidence: ""
+        fix: "改字高/线宽；移丝印"
+      - id: G6-04
+        category: "板边"
+        check: "板边/V-CUT/邮票孔避让"
+        criterion: "铣边 ≥0.2 mm；V-CUT ≥0.4 mm；邮票孔 ≥0.2 mm"
+        severity: BLOCKER
+        method: mixed
+        auto_check: [BRD-009]
+        status: todo
+        evidence: ""
+        fix: "移铜/改拼板"
+      - id: G6-05
+        category: "拼板"
+        check: "拼板/工艺边/Mark/定位孔"
+        criterion: "5 mm 工艺边；≥3 全局 Mark；四角 2 mm 定位孔"
+        severity: MAJOR
+        method: mixed
+        auto_check: [BRD-012, BRD-013]
+        status: todo
+        evidence: ""
+        fix: "补 Mark/定位孔/工艺边"
+      - id: G6-06
+        category: "DRC"
+        check: "DRC 0 error"
+        criterion: "kicad-cli pcb drc --severity-error；error=0；warning 单列评审"
+        severity: BLOCKER
+        method: auto
+        auto_check: [DRC]
+        status: todo
+        evidence: ""
+        fix: "逐条修 DRC；不要批量 ignore"
+      - id: G6-07
+        category: "铺铜"
+        check: "铺铜已重填/无未填分区"
+        criterion: "--refill-zones；无空 filled_polygon"
+        severity: MAJOR
+        method: auto
+        auto_check: [BRD-016]
+        status: todo
+        evidence: ""
+        fix: "Refill all zones；出图加 --refill-zones"
+
+  - id: G7
+    name: "出图与发布"
+    items:
+      - id: G7-01
+        category: "Gerber"
+        check: "Gerber X2 + 钻孔完整"
+        criterion: "每层一个文件，含 Edge.Cuts；Excellon PTH/NPTH 分开"
+        severity: BLOCKER
+        method: auto
+        auto_check: [EXPORT]
+        status: todo
+        evidence: ""
+        fix: "用 export 重新出图；不要 --no-x2"
+      - id: G7-02
+        category: "BOM/CPL"
+        check: "CPL 位号均能在 BOM 找到"
+        criterion: "CPL ⊆ BOM；封装/值/LCSC 对应；BOM 中未进 CPL 的 THT/手焊/不贴件逐项确认；DNP 不贴"
+        severity: BLOCKER
+        method: auto
+        auto_check: [JLC, BRD-011]
+        status: todo
+        evidence: ""
+        fix: "修 BOM/CPL 与封装位号；重跑 export"
+      - id: G7-03
+        category: "制造说明"
+        check: "制造说明完整"
+        criterion: "板厚/铜厚/表面处理/阻抗/等级/拼板/特殊工艺"
+        severity: MAJOR
+        method: mixed
+        auto_check: [EXPORT]
+        status: todo
+        evidence: ""
+        fix: "补 fab_notes.md"
+      - id: G7-04
+        category: "订单信息"
+        check: "阻抗/等级/表面处理写入"
+        criterion: "IPC-6012F Class X、目标阻抗±公差、ENIG/HASL"
+        severity: MAJOR
+        method: mixed
+        auto_check: [EXPORT]
+        status: todo
+        evidence: ""
+        fix: "补订单备注/制造说明"
+      - id: G7-05
+        category: "3D"
+        check: "3D/装配干涉检查"
+        criterion: "STEP 装配；连接器/高器件/外壳不干涉"
+        severity: MAJOR
+        method: manual
+        status: todo
+        evidence: ""
+        fix: "导出 STEP；做结构评审"
+      - id: G7-06
+        category: "签核"
+        check: "最终人工评审/签核"
+        criterion: "网表对比、未连接项、Gerber 预览、首件方向"
+        severity: BLOCKER
+        method: manual
+        status: todo
+        evidence: ""
+        fix: "完成评审并签核"

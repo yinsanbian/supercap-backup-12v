@@ -1,0 +1,13 @@
+# Preserve exact bytes for SHA-256 verified vendor files, KiCad files, Gerbers, and firmware binaries
+firmware/vendor/** -text
+firmware/prebuilt/** binary
+hardware/kicad/** -text
+manufacturing/jlcpcb/gerbers/** -text
+manufacturing/3d_and_assembly/** binary
+*.step binary
+*.STEP binary
+*.pdf binary
+*.png binary
+*.zip binary
+*.hex -text
+*.bin binary

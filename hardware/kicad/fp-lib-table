@@ -1,0 +1,5 @@
+(fp_lib_table
+  (version 7)
+
+  (lib (name "supercap_backup") (type "KiCad") (uri "${KIPRJMOD}/libs/supercap_backup.pretty") (options "") (descr ""))
+  (lib (name "supercap_powerfet") (type "KiCad") (uri "${KIPRJMOD}/libs/supercap_powerfet.pretty") (options "") (descr "")))

@@ -1,0 +1,7 @@
+{
+  "folders": [{ "path": "." }],
+  "settings": {
+    "files.associations": { "*.h": "c" },
+    "C_Cpp.default.compileCommands": "${workspaceFolder}/build/compile_commands.json"
+  }
+}

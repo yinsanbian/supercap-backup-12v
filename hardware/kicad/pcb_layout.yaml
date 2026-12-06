@@ -1,0 +1,189 @@
+# PCB Layout 工程配置 — 12V 超级电容备电系统
+project:
+  name: "supercap-backup"
+  revision: "2026-11-21C"
+  owner: "Hardware Engineering"
+  created: "2026-11-21"
+  board_file: "supercap-backup.kicad_pcb"
+  schematic_file: "supercap-backup.kicad_sch"
+  project_file: "supercap-backup.kicad_pro"
+  rules_file: "supercap-backup.kicad_dru"
+  output_dir: "output"
+  report_dir: "reports"
+  kicad_cli: "D:/kicad/bin/kicad-cli.exe"
+
+product:
+  class: 2
+  application: "industrial"
+  standard: "IPC-6012F"
+  design_standard: "IPC-2221C"
+  safety_standard: ""
+  ambient_temp_c: 25
+  altitude_m: 3050
+  pollution_degree: 2
+  cti_group: "II"
+  insulation_type: "functional"
+
+board:
+  layers: 4
+  thickness_mm: 1.6
+  thickness_tol: 0.10
+  material: "FR-4"
+  tg: "TG150"
+  outer_copper_oz: 1
+  inner_copper_oz: 0.5
+  surface_finish: "ENIG"
+  solder_mask_color: "green"
+  silkscreen_color: "white"
+  min_track_mm: 0.20
+  min_space_mm: 0.15
+  min_via_drill_mm: 0.30
+  min_via_diameter_mm: 0.60
+  min_annular_ring_mm: 0.10
+  min_pth_annular_ring_mm: 0.18
+  min_hole_to_hole_mm: 0.30
+  edge_clearance_mm: 0.50
+  min_silk_width_mm: 0.15
+  min_silk_height_mm: 1.0
+  pad_to_silk_mm: 0.15
+  solder_mask_expansion_mm: 0.05
+  solder_mask_bridge_mm: 0.10
+  min_board_size_mm: [5.0, 5.0]
+  max_board_size_mm: [600.0, 600.0]
+  mounting_holes: 4
+
+fab:
+  vendor: "JLCPCB"
+  profile: "jlcpcb-standard"
+  stackup_code: "JLC04161H-7628"
+  impedance_control: true
+  impedance_tolerance: 0.10
+  panelization: "none"
+  process_edge_mm: 5.0
+  fiducial_count: 3
+  tooling_holes: 4
+
+# 嘉立创 4 层 JLC04161H-7628 叠层（1.6 mm，外层 1 oz / 内层 0.5 oz，εr = 4.5）
+stackup:
+  - { layer: "F.Cu", type: "copper", thickness_mm: 0.035, copper_oz: 1 }
+  - { layer: "Prepreg 7628", type: "dielectric", thickness_mm: 0.2104, er: 4.5 }
+  - { layer: "In1.Cu", type: "copper", thickness_mm: 0.0152, copper_oz: 0.5 }
+  - { layer: "Core", type: "dielectric", thickness_mm: 1.065, er: 4.5 }
+  - { layer: "In2.Cu", type: "copper", thickness_mm: 0.0152, copper_oz: 0.5 }
+  - { layer: "Prepreg 7628", type: "dielectric", thickness_mm: 0.2104, er: 4.5 }
+  - { layer: "B.Cu", type: "copper", thickness_mm: 0.035, copper_oz: 1 }
+
+impedance:
+  - name: "USB_DIFF"
+    type: "differential"
+    target_ohm: 90
+    tolerance: 0.10
+    nets: ["Net-(U9-UD+)", "Net-(U9-UD-)"]
+    ref_layer: "In1.Cu"
+
+netclasses:
+  - name: "Default"
+    clearance_mm: 0.15
+    track_width_mm: 0.22
+    via_diameter_mm: 0.60
+    via_drill_mm: 0.30
+  - name: "Power"
+    clearance_mm: 0.25
+    track_width_mm: 1.00
+    via_diameter_mm: 0.80
+    via_drill_mm: 0.40
+  - name: "Storage"
+    clearance_mm: 0.25
+    track_width_mm: 1.20
+    via_diameter_mm: 0.80
+    via_drill_mm: 0.40
+  - name: "Switch_Node"
+    clearance_mm: 0.25
+    track_width_mm: 1.00
+    via_diameter_mm: 0.80
+    via_drill_mm: 0.40
+  - name: "eFuse_Output"
+    clearance_mm: 0.25
+    track_width_mm: 1.00
+    via_diameter_mm: 0.80
+    via_drill_mm: 0.40
+  - name: "Ground"
+    clearance_mm: 0.22
+    track_width_mm: 0.40
+    via_diameter_mm: 0.60
+    via_drill_mm: 0.30
+  - name: "Aux_Power_3V3"
+    clearance_mm: 0.20
+    track_width_mm: 0.35
+    via_diameter_mm: 0.60
+    via_drill_mm: 0.30
+  - name: "Analog_Sense"
+    clearance_mm: 0.22
+    track_width_mm: 0.22
+    via_diameter_mm: 0.60
+    via_drill_mm: 0.30
+  - name: "eFuse_ILM"
+    clearance_mm: 0.22
+    track_width_mm: 0.25
+    via_diameter_mm: 0.60
+    via_drill_mm: 0.30
+  - name: "USB_DIFF"
+    clearance_mm: 0.20
+    track_width_mm: 0.27
+    via_diameter_mm: 0.60
+    via_drill_mm: 0.30
+
+currents:
+  - { net: "/VIN_F", current_a: 3.0, allowed_temp_rise_c: 10, layer: "outer" }
+  - { net: "/VIN_CH", current_a: 2.5, allowed_temp_rise_c: 10, layer: "outer" }
+  - { net: "/VBUS_RAW", current_a: 4.0, allowed_temp_rise_c: 10, layer: "outer" }
+  - { net: "/VBUS", current_a: 4.0, allowed_temp_rise_c: 10, layer: "outer" }
+  - { net: "/TAP1", current_a: 4.0, allowed_temp_rise_c: 10, layer: "outer" }
+  - { net: "/TAP2", current_a: 4.0, allowed_temp_rise_c: 10, layer: "outer" }
+  - { net: "/TAP3", current_a: 4.0, allowed_temp_rise_c: 10, layer: "outer" }
+  - { net: "/SW_BST", current_a: 4.5, allowed_temp_rise_c: 10, layer: "outer" }
+  - { net: "/SW_CHG", current_a: 2.5, allowed_temp_rise_c: 10, layer: "outer" }
+  - { net: "/VBOOST", current_a: 3.0, allowed_temp_rise_c: 10, layer: "outer" }
+  - { net: "/VOUT", current_a: 3.0, allowed_temp_rise_c: 10, layer: "outer" }
+  - { net: "/VOUT_LOAD", current_a: 3.0, allowed_temp_rise_c: 10, layer: "outer" }
+  - { net: "/V3V3", current_a: 0.5, allowed_temp_rise_c: 10, layer: "outer" }
+
+voltages:
+  - { net: "/VIN_F", voltage_v: 18, ac_rms: false, pollution_degree: 2, material_group: "II", insulation: "functional" }
+  - { net: "/VBUS_RAW", voltage_v: 12, ac_rms: false, pollution_degree: 2, material_group: "II", insulation: "functional" }
+  - { net: "/VBUS", voltage_v: 12, ac_rms: false, pollution_degree: 2, material_group: "II", insulation: "functional" }
+  - { net: "/VBOOST", voltage_v: 15, ac_rms: false, pollution_degree: 2, material_group: "II", insulation: "functional" }
+  - { net: "/VOUT", voltage_v: 18, ac_rms: false, pollution_degree: 2, material_group: "II", insulation: "functional" }
+
+diff_pairs:
+  - name: "USB_DIFF"
+    p_net: "Net-(U9-UD+)"
+    n_net: "Net-(U9-UD-)"
+    max_skew_mm: 0.127
+    max_via_count: 2
+    gap_mm: 0.20
+
+placement:
+  component_edge_clearance_mm: 3.0
+  decoupling_max_mm: 3.0
+  tvs_max_mm: 5.0
+  crystal_keepout: false
+
+panel:
+  process_edge_mm: 5.0
+  fiducial_count: 3
+  tooling_hole_diameter_mm: 2.0
+  vcut_angle_deg: 25
+  board_spacing_mm: 2.0
+
+exports:
+  gerber_format: "x2"
+  include_ipc2581: true
+  include_odb: false
+  include_step: true
+  smd_only: true
+  bom_lcsc_fields: ["Supplier_Part", "LCSC", "LCSC Part #", "JLCPCB Part #"]
+  cpl_bottom_rotation_mode: "none"
+  cpl_rotation_offsets:
+    "SOT-23": 0
+    "QFN": 0

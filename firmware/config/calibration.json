@@ -1,0 +1,11 @@
+{
+  "board_id": "UNASSIGNED",
+  "calibrated": false,
+  "calibration_date": "",
+  "evidence_file": "",
+  "channel_order": ["ADC_C1", "ADC_C2", "ADC_C3", "ADC_C4", "ADC_VIN", "ADC_VOUT", "ADC_IOUT", "ADC_NTC1", "ADC_NTC2"],
+  "gain_ppm": [1000000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000],
+  "offset_mv": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+  "current_zero_mv": 0,
+  "note": "Nominal, not board-calibrated. Default firmware inhibits power outputs until actual board calibration is provided. Do not mark calibrated=true without measurement evidence."
+}

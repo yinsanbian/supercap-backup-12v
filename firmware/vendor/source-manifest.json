@@ -1,0 +1,114 @@
+[
+  {
+    "path": "firmware/vendor/stm32g0/Include/stm32g031xx.h",
+    "url": "https://raw.githubusercontent.com/STMicroelectronics/cmsis-device-g0/7c77b7cbcee497dfbb5cc08f9562a80515e78013/Include/stm32g031xx.h",
+    "repo": "STMicroelectronics/cmsis-device-g0",
+    "commit": "7c77b7cbcee497dfbb5cc08f9562a80515e78013",
+    "bytes": 601994,
+    "sha256": "336a1cdbbb54593c0d78c4c9440914deac58a523021883b7c96a76e7613f0a90"
+  },
+  {
+    "path": "firmware/vendor/stm32g0/Include/stm32g0xx.h",
+    "url": "https://raw.githubusercontent.com/STMicroelectronics/cmsis-device-g0/7c77b7cbcee497dfbb5cc08f9562a80515e78013/Include/stm32g0xx.h",
+    "repo": "STMicroelectronics/cmsis-device-g0",
+    "commit": "7c77b7cbcee497dfbb5cc08f9562a80515e78013",
+    "bytes": 7920,
+    "sha256": "f67dcdf72b69776ef2308a84090cd3ea87affc83470c225d39377494fac7c296"
+  },
+  {
+    "path": "firmware/vendor/stm32g0/Include/system_stm32g0xx.h",
+    "url": "https://raw.githubusercontent.com/STMicroelectronics/cmsis-device-g0/7c77b7cbcee497dfbb5cc08f9562a80515e78013/Include/system_stm32g0xx.h",
+    "repo": "STMicroelectronics/cmsis-device-g0",
+    "commit": "7c77b7cbcee497dfbb5cc08f9562a80515e78013",
+    "bytes": 2227,
+    "sha256": "20ee999e4431472a7c351e2412537aa0ef7f5f5e499a21a92c1d4cc21f84ebf1"
+  },
+  {
+    "path": "firmware/vendor/stm32g0/Source/Templates/system_stm32g0xx.c",
+    "url": "https://raw.githubusercontent.com/STMicroelectronics/cmsis-device-g0/7c77b7cbcee497dfbb5cc08f9562a80515e78013/Source/Templates/system_stm32g0xx.c",
+    "repo": "STMicroelectronics/cmsis-device-g0",
+    "commit": "7c77b7cbcee497dfbb5cc08f9562a80515e78013",
+    "bytes": 11255,
+    "sha256": "d95e3aef373a5842d9166e2e3670991b98249082f989e2eea60151bc44588841"
+  },
+  {
+    "path": "firmware/vendor/stm32g0/Source/Templates/gcc/startup_stm32g031xx.s",
+    "url": "https://raw.githubusercontent.com/STMicroelectronics/cmsis-device-g0/7c77b7cbcee497dfbb5cc08f9562a80515e78013/Source/Templates/gcc/startup_stm32g031xx.s",
+    "repo": "STMicroelectronics/cmsis-device-g0",
+    "commit": "7c77b7cbcee497dfbb5cc08f9562a80515e78013",
+    "bytes": 9361,
+    "sha256": "19c2c7668ac7aa0bba11a7ec806b6ba493cd5343bdea56ea0cc011f842ca252e"
+  },
+  {
+    "path": "firmware/vendor/stm32g0/LICENSE.md",
+    "url": "https://raw.githubusercontent.com/STMicroelectronics/cmsis-device-g0/7c77b7cbcee497dfbb5cc08f9562a80515e78013/LICENSE.md",
+    "repo": "STMicroelectronics/cmsis-device-g0",
+    "commit": "7c77b7cbcee497dfbb5cc08f9562a80515e78013",
+    "bytes": 11357,
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  {
+    "path": "firmware/vendor/cmsis/CMSIS/Core/Include/core_cm0plus.h",
+    "url": "https://raw.githubusercontent.com/ARM-software/CMSIS_5/2b7495b8535bdcb306dac29b9ded4cfb679d7e5c/CMSIS/Core/Include/core_cm0plus.h",
+    "repo": "ARM-software/CMSIS_5",
+    "commit": "2b7495b8535bdcb306dac29b9ded4cfb679d7e5c",
+    "bytes": 49877,
+    "sha256": "a09fa9c6b8b21d1920bce15b98aa56182b027e9278cca0b154812bac2aea3cfa"
+  },
+  {
+    "path": "firmware/vendor/cmsis/CMSIS/Core/Include/cmsis_gcc.h",
+    "url": "https://raw.githubusercontent.com/ARM-software/CMSIS_5/2b7495b8535bdcb306dac29b9ded4cfb679d7e5c/CMSIS/Core/Include/cmsis_gcc.h",
+    "repo": "ARM-software/CMSIS_5",
+    "commit": "2b7495b8535bdcb306dac29b9ded4cfb679d7e5c",
+    "bytes": 63374,
+    "sha256": "43bfd1fe69fbbc2ca70aaf7d43cc3e20f16e0c7f66e1bdef9b51af6dc14b2617"
+  },
+  {
+    "path": "firmware/vendor/cmsis/CMSIS/Core/Include/cmsis_compiler.h",
+    "url": "https://raw.githubusercontent.com/ARM-software/CMSIS_5/2b7495b8535bdcb306dac29b9ded4cfb679d7e5c/CMSIS/Core/Include/cmsis_compiler.h",
+    "repo": "ARM-software/CMSIS_5",
+    "commit": "2b7495b8535bdcb306dac29b9ded4cfb679d7e5c",
+    "bytes": 9481,
+    "sha256": "b51963d271c1571ca3463654c76aa7ea50c4eac5d0a2710df10414ac64d9e0f8"
+  },
+  {
+    "path": "firmware/vendor/cmsis/CMSIS/Core/Include/cmsis_version.h",
+    "url": "https://raw.githubusercontent.com/ARM-software/CMSIS_5/2b7495b8535bdcb306dac29b9ded4cfb679d7e5c/CMSIS/Core/Include/cmsis_version.h",
+    "repo": "ARM-software/CMSIS_5",
+    "commit": "2b7495b8535bdcb306dac29b9ded4cfb679d7e5c",
+    "bytes": 1680,
+    "sha256": "184c19fd3ee73632edf35a0b4d49cd48be75fbf49e6ccb19d9db05fa83bea4b3"
+  },
+  {
+    "path": "firmware/vendor/cmsis/CMSIS/Core/Include/mpu_armv7.h",
+    "url": "https://raw.githubusercontent.com/ARM-software/CMSIS_5/2b7495b8535bdcb306dac29b9ded4cfb679d7e5c/CMSIS/Core/Include/mpu_armv7.h",
+    "repo": "ARM-software/CMSIS_5",
+    "commit": "2b7495b8535bdcb306dac29b9ded4cfb679d7e5c",
+    "bytes": 11731,
+    "sha256": "29206b52ee02290ed6f5a5415ebd4187de802cf176d9b3cb844390d8e5571372"
+  },
+  {
+    "path": "firmware/vendor/cmsis/LICENSE.txt",
+    "url": "https://raw.githubusercontent.com/ARM-software/CMSIS_5/2b7495b8535bdcb306dac29b9ded4cfb679d7e5c/LICENSE.txt",
+    "repo": "ARM-software/CMSIS_5",
+    "commit": "2b7495b8535bdcb306dac29b9ded4cfb679d7e5c",
+    "bytes": 11357,
+    "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+  },
+  {
+    "path": "firmware/vendor/stm32g0-hal/Inc/stm32g0xx_ll_adc.h",
+    "url": "https://raw.githubusercontent.com/STMicroelectronics/stm32g0xx-hal-driver/289ef6c8ff0922878e99d253f29be76851f8f28e/Inc/stm32g0xx_ll_adc.h",
+    "repo": "STMicroelectronics/stm32g0xx-hal-driver",
+    "commit": "289ef6c8ff0922878e99d253f29be76851f8f28e",
+    "bytes": 285341,
+    "sha256": "d1760e7738f6759788e7af09ac8e5ea71ced97d81533e4f5330e659d88db1a85"
+  },
+  {
+    "path": "firmware/vendor/stm32g0-hal/LICENSE.md",
+    "url": "https://raw.githubusercontent.com/STMicroelectronics/stm32g0xx-hal-driver/289ef6c8ff0922878e99d253f29be76851f8f28e/LICENSE.md",
+    "repo": "STMicroelectronics/stm32g0xx-hal-driver",
+    "commit": "289ef6c8ff0922878e99d253f29be76851f8f28e",
+    "bytes": 1484,
+    "sha256": "d336f459db10cd9f14d5ea831caf1248cf32c05b93c4768a4e5b1fc60411ef1c"
+  }
+]

@@ -1,0 +1,43 @@
+(version 1)
+
+(rule "JLCPCB 4L baseline"
+  (constraint clearance (min 0.15mm))
+  (constraint track_width (min 0.20mm))
+  (constraint via_diameter (min 0.60mm))
+  (constraint hole_size (min 0.30mm))
+  (constraint annular_width (min 0.10mm))
+  (constraint hole_to_hole (min 0.30mm))
+  (constraint edge_clearance (min 0.50mm)))
+
+(rule "U15 VSSOP manufacturer land pattern pad spacing"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Reference == 'U15' && B.Reference == 'U15'")
+  (constraint clearance (min 0.15mm)))
+
+(rule "L1 sensitive signal exclusion"
+  (condition "A.intersectsArea('L1 core projection') && A.NetName != 'GND' && A.NetName != '/VBUS' && A.NetName != '/SW_BST'")
+  (constraint disallow track via))
+
+(rule "L2 sensitive signal exclusion"
+  (condition "A.intersectsArea('L2 core projection') && A.NetName != 'GND' && A.NetName != '/VBUS' && A.NetName != '/VIN_CH' && A.NetName != '/SW_CHG'")
+  (constraint disallow track via))
+
+(rule "L3 sensitive signal exclusion"
+  (condition "A.intersectsArea('L3 core projection') && A.NetName != 'GND' && A.NetName != '/V3V3' && A.NetName != '/AUX_SW' && A.NetName != '/VIN_F'")
+  (constraint disallow track via))
+
+(rule "SMD pad copper to via annulus"
+  (condition "A.Type == 'Via' && B.Type == 'Pad' && B.Pad_Type == 'SMD'")
+  (constraint physical_clearance (min 0.20mm)))
+
+(rule "Analog traces away from switching traces"
+  (condition "A.Type == 'Track' && B.Type == 'Track' && A.NetClass == 'Analog_Sense' && B.NetClass == 'Switch_Node'")
+  (constraint clearance (min 0.50mm)))
+
+(rule "Inner routing around sensitive traces and supply copper"
+  (layer In2.Cu)
+  (condition "A.Type == 'Track' && A.NetClass == 'Analog_Sense' && B.Type == 'Zone' && B.NetName != 'GND'")
+  (constraint clearance (min 0.50mm)))
+
+(rule "USB_DIFF track width"
+  (condition "A.Type == 'Track' && A.NetClass == 'USB_DIFF'")
+  (constraint track_width (min 0.24mm) (opt 0.26mm) (max 0.28mm)))

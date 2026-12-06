@@ -1,0 +1,582 @@
+{
+  "schema": "supercap-firmware-pinmap-v1",
+  "audit_date": "2026-11-09",
+  "target_reference": "U5",
+  "part_number": "STM32G031K8T6",
+  "package": "LQFP32 7x7mm",
+  "assembly_variant": "B",
+  "assembly_constraint": "U5 option B and external-MCU J3 option A must never be populated simultaneously. An external minimum board requires its own wiring audit.",
+  "input_verification": [
+    {
+      "path": "sim/ltspice_20261107/system/inputs/drawing-config.json",
+      "sha256": "27609f10942e2061117af4349e72c6fb770b43373a8e7fc76c8cde2298bfcb31"
+    },
+    {
+      "path": "sim/ltspice_20261107/system/inputs/design-spec.json",
+      "sha256": "6889b5814597ccf9d5001932b1625be6119ae043445bab3ff9d770c9e1e39604"
+    },
+    {
+      "path": "sim/ltspice_20261107/system/inputs/supercap-backup.net",
+      "sha256": "14269b871b6c81374595408deb9a2bd9a80b572a8437fed10470e6fa3279cab2"
+    }
+  ],
+  "current_delivery_matches_snapshot": true,
+  "verification_status": "all_32_actual_netlist_pins_match_drawing_config_and_ST_LQFP32_pinout",
+  "conflicts_found": [],
+  "memory": {
+    "flash_origin": "0x08000000",
+    "flash_bytes": 65536,
+    "sram_origin": "0x20000000",
+    "sram_bytes": 8192
+  },
+  "clock_plan": {
+    "source": "HSI16",
+    "source_nominal_hz": 16000000,
+    "external_crystal_present": false,
+    "adc_synchronous_divider_recommended": 2,
+    "adc_recommended_hz": 8000000,
+    "note": "Firmware configuration must explicitly establish its clock tree; this is the pin-audit recommendation, not measured clock evidence."
+  },
+  "pins": [
+    {
+      "physical_pin": 1,
+      "pad_name": "PB9",
+      "net": null,
+      "firmware_mode": "unused_analog"
+    },
+    {
+      "physical_pin": 2,
+      "pad_name": "PC14-OSC32IN",
+      "net": null,
+      "firmware_mode": "unused_analog"
+    },
+    {
+      "physical_pin": 3,
+      "pad_name": "PC15-OSC32OUT",
+      "net": null,
+      "firmware_mode": "unused_analog"
+    },
+    {
+      "physical_pin": 4,
+      "pad_name": "VDD/VDDA",
+      "net": "V3V3",
+      "firmware_mode": "power"
+    },
+    {
+      "physical_pin": 5,
+      "pad_name": "VSS/VSSA",
+      "net": "GND",
+      "firmware_mode": "ground"
+    },
+    {
+      "physical_pin": 6,
+      "pad_name": "PF2-NRST",
+      "net": "NRST",
+      "firmware_mode": "external_reset"
+    },
+    {
+      "physical_pin": 7,
+      "pad_name": "PA0",
+      "net": "ADC_C1",
+      "firmware_mode": "analog",
+      "documented_function": "PA0 ADC1_IN0",
+      "gpio_port": "A",
+      "gpio_pin": 0,
+      "adc_channel": 0
+    },
+    {
+      "physical_pin": 8,
+      "pad_name": "PA1",
+      "net": "ADC_C2",
+      "firmware_mode": "analog",
+      "documented_function": "PA1 ADC1_IN1",
+      "gpio_port": "A",
+      "gpio_pin": 1,
+      "adc_channel": 1
+    },
+    {
+      "physical_pin": 9,
+      "pad_name": "PA2",
+      "net": "ADC_C3",
+      "firmware_mode": "analog",
+      "documented_function": "PA2 ADC1_IN2",
+      "gpio_port": "A",
+      "gpio_pin": 2,
+      "adc_channel": 2
+    },
+    {
+      "physical_pin": 10,
+      "pad_name": "PA3",
+      "net": "ADC_C4",
+      "firmware_mode": "analog",
+      "documented_function": "PA3 ADC1_IN3",
+      "gpio_port": "A",
+      "gpio_pin": 3,
+      "adc_channel": 3
+    },
+    {
+      "physical_pin": 11,
+      "pad_name": "PA4",
+      "net": "ADC_VIN",
+      "firmware_mode": "analog",
+      "documented_function": "PA4 ADC1_IN4",
+      "gpio_port": "A",
+      "gpio_pin": 4,
+      "adc_channel": 4
+    },
+    {
+      "physical_pin": 12,
+      "pad_name": "PA5",
+      "net": "ADC_VOUT",
+      "firmware_mode": "analog",
+      "documented_function": "PA5 ADC1_IN5",
+      "gpio_port": "A",
+      "gpio_pin": 5,
+      "adc_channel": 5
+    },
+    {
+      "physical_pin": 13,
+      "pad_name": "PA6",
+      "net": "ADC_IOUT",
+      "firmware_mode": "analog",
+      "documented_function": "PA6 ADC1_IN6",
+      "gpio_port": "A",
+      "gpio_pin": 6,
+      "adc_channel": 6
+    },
+    {
+      "physical_pin": 14,
+      "pad_name": "PA7",
+      "net": "ADC_NTC1",
+      "firmware_mode": "analog",
+      "documented_function": "PA7 ADC1_IN7",
+      "gpio_port": "A",
+      "gpio_pin": 7,
+      "adc_channel": 7
+    },
+    {
+      "physical_pin": 15,
+      "pad_name": "PB0",
+      "net": "ADC_NTC2",
+      "firmware_mode": "analog",
+      "documented_function": "PB0 ADC1_IN8",
+      "gpio_port": "B",
+      "gpio_pin": 0,
+      "adc_channel": 8
+    },
+    {
+      "physical_pin": 16,
+      "pad_name": "PB1",
+      "net": "VIN_OK",
+      "firmware_mode": "digital_input",
+      "documented_function": "PB1 GPIO input",
+      "gpio_port": "B",
+      "gpio_pin": 1,
+      "healthy_level": 1
+    },
+    {
+      "physical_pin": 17,
+      "pad_name": "PB2",
+      "net": "BUS_OV_N",
+      "firmware_mode": "digital_input",
+      "documented_function": "PB2 GPIO input",
+      "gpio_port": "B",
+      "gpio_pin": 2,
+      "healthy_level": 1
+    },
+    {
+      "physical_pin": 18,
+      "pad_name": "PA8",
+      "net": "PG_MAIN",
+      "firmware_mode": "digital_input",
+      "documented_function": "PA8 GPIO input",
+      "gpio_port": "A",
+      "gpio_pin": 8,
+      "healthy_level": 1
+    },
+    {
+      "physical_pin": 19,
+      "pad_name": "PA9",
+      "net": "UART_TX",
+      "firmware_mode": "alternate_function",
+      "documented_function": "PA9 USART1_TX AF1",
+      "gpio_port": "A",
+      "gpio_pin": 9,
+      "alternate_function": 1,
+      "peripheral": "USART1",
+      "direction": "tx"
+    },
+    {
+      "physical_pin": 20,
+      "pad_name": "PC6",
+      "net": null,
+      "firmware_mode": "unused_analog"
+    },
+    {
+      "physical_pin": 21,
+      "pad_name": "PA10",
+      "net": "UART_RX",
+      "firmware_mode": "alternate_function",
+      "documented_function": "PA10 USART1_RX AF1",
+      "gpio_port": "A",
+      "gpio_pin": 10,
+      "alternate_function": 1,
+      "peripheral": "USART1",
+      "direction": "rx"
+    },
+    {
+      "physical_pin": 22,
+      "pad_name": "PA11[PA9]",
+      "net": null,
+      "firmware_mode": "unused_analog"
+    },
+    {
+      "physical_pin": 23,
+      "pad_name": "PA12[PA10]",
+      "net": null,
+      "firmware_mode": "unused_analog"
+    },
+    {
+      "physical_pin": 24,
+      "pad_name": "PA13",
+      "net": "SWDIO",
+      "firmware_mode": "preserve_debug",
+      "documented_function": "PA13 SYS_SWDIO AF0",
+      "gpio_port": "A",
+      "gpio_pin": 13,
+      "alternate_function": 0
+    },
+    {
+      "physical_pin": 25,
+      "pad_name": "PA14-BOOT0",
+      "net": "SWCLK",
+      "firmware_mode": "preserve_debug",
+      "documented_function": "PA14-BOOT0 SYS_SWCLK AF0",
+      "gpio_port": "A",
+      "gpio_pin": 14,
+      "alternate_function": 0
+    },
+    {
+      "physical_pin": 26,
+      "pad_name": "PA15",
+      "net": null,
+      "firmware_mode": "unused_analog"
+    },
+    {
+      "physical_pin": 27,
+      "pad_name": "PB3",
+      "net": "CHG_DIS",
+      "firmware_mode": "push_pull_output",
+      "documented_function": "PB3 GPIO output",
+      "gpio_port": "B",
+      "gpio_pin": 3,
+      "asserted_level": 1,
+      "physical_effect": "drives_2N7002_gate_high_to_pull_controlled_enable_low"
+    },
+    {
+      "physical_pin": 28,
+      "pad_name": "PB4",
+      "net": "EFUSE1_RST",
+      "firmware_mode": "push_pull_output",
+      "documented_function": "PB4 GPIO output",
+      "gpio_port": "B",
+      "gpio_pin": 4,
+      "asserted_level": 1,
+      "physical_effect": "drives_2N7002_gate_high_to_pull_controlled_enable_low"
+    },
+    {
+      "physical_pin": 29,
+      "pad_name": "PB5",
+      "net": "EFUSE2_RST",
+      "firmware_mode": "push_pull_output",
+      "documented_function": "PB5 GPIO output",
+      "gpio_port": "B",
+      "gpio_pin": 5,
+      "asserted_level": 1,
+      "physical_effect": "drives_2N7002_gate_high_to_pull_controlled_enable_low"
+    },
+    {
+      "physical_pin": 30,
+      "pad_name": "PB6",
+      "net": "BOOST_DIS",
+      "firmware_mode": "push_pull_output",
+      "documented_function": "PB6 GPIO output",
+      "gpio_port": "B",
+      "gpio_pin": 6,
+      "asserted_level": 1,
+      "physical_effect": "drives_2N7002_gate_high_to_pull_controlled_enable_low"
+    },
+    {
+      "physical_pin": 31,
+      "pad_name": "PB7",
+      "net": "LED_BKP",
+      "firmware_mode": "push_pull_output",
+      "documented_function": "PB7 GPIO output",
+      "gpio_port": "B",
+      "gpio_pin": 7,
+      "asserted_level": 1
+    },
+    {
+      "physical_pin": 32,
+      "pad_name": "PB8",
+      "net": "LED_FLT",
+      "firmware_mode": "push_pull_output",
+      "documented_function": "PB8 GPIO output",
+      "gpio_port": "B",
+      "gpio_pin": 8,
+      "asserted_level": 1
+    }
+  ],
+  "adc": {
+    "external_channels_in_order": [
+      {
+        "net": "ADC_C1",
+        "channel": 0,
+        "physical_pin": 7,
+        "gpio_port": "A",
+        "gpio_pin": 0
+      },
+      {
+        "net": "ADC_C2",
+        "channel": 1,
+        "physical_pin": 8,
+        "gpio_port": "A",
+        "gpio_pin": 1
+      },
+      {
+        "net": "ADC_C3",
+        "channel": 2,
+        "physical_pin": 9,
+        "gpio_port": "A",
+        "gpio_pin": 2
+      },
+      {
+        "net": "ADC_C4",
+        "channel": 3,
+        "physical_pin": 10,
+        "gpio_port": "A",
+        "gpio_pin": 3
+      },
+      {
+        "net": "ADC_VIN",
+        "channel": 4,
+        "physical_pin": 11,
+        "gpio_port": "A",
+        "gpio_pin": 4
+      },
+      {
+        "net": "ADC_VOUT",
+        "channel": 5,
+        "physical_pin": 12,
+        "gpio_port": "A",
+        "gpio_pin": 5
+      },
+      {
+        "net": "ADC_IOUT",
+        "channel": 6,
+        "physical_pin": 13,
+        "gpio_port": "A",
+        "gpio_pin": 6
+      },
+      {
+        "net": "ADC_NTC1",
+        "channel": 7,
+        "physical_pin": 14,
+        "gpio_port": "A",
+        "gpio_pin": 7
+      },
+      {
+        "net": "ADC_NTC2",
+        "channel": 8,
+        "physical_pin": 15,
+        "gpio_port": "B",
+        "gpio_pin": 0
+      }
+    ],
+    "vrefint": {
+      "channel": 13,
+      "factory_calibration_address": "0x1FFF75AA",
+      "factory_calibration_width_bits": 16,
+      "factory_reference_mV": 3000,
+      "formula": "VDDA_mV = 3000 * VREFINT_CAL / VREFINT_ADC_raw_12bit",
+      "enable_bit": "ADC_CCR_VREFEN",
+      "minimum_startup_us": 12
+    },
+    "longest_sampling_cycles": 160.5,
+    "regulator_minimum_startup_us": 20,
+    "external_filter_capacitance_nF": 100,
+    "cumulative_tap_conversion": "First undo each tap divider to TAP1, TAP2, TAP3, VBUS_RAW; cell=[TAP1,TAP2-TAP1,TAP3-TAP2,VBUS_RAW-TAP3]. Do not treat ADC_C2..C4 as direct individual-cell readings.",
+    "input_dividers_ohm": [
+      {
+        "net": "ADC_C1",
+        "upper": 178000,
+        "lower": 1000000
+      },
+      {
+        "net": "ADC_C2",
+        "upper": 732000,
+        "lower": 1000000
+      },
+      {
+        "net": "ADC_C3",
+        "upper": 1580000,
+        "lower": 1000000
+      },
+      {
+        "net": "ADC_C4",
+        "upper": 2490000,
+        "lower": 1000000
+      },
+      {
+        "net": "ADC_VIN",
+        "upper": 402000,
+        "lower": 100000
+      },
+      {
+        "net": "ADC_VOUT",
+        "upper": 402000,
+        "lower": 100000
+      }
+    ],
+    "current_sense": {
+      "shunt_ohm": 0.01,
+      "amplifier": "INA180A2IDBVR",
+      "gain_V_per_V": 50,
+      "output_mV_per_A": 500
+    },
+    "ntc": {
+      "pullup_ohm": 10000,
+      "R25_ohm": 10000,
+      "beta_K": 3950,
+      "supply_net": "V3V3",
+      "nets": [
+        "ADC_NTC1",
+        "ADC_NTC2"
+      ]
+    },
+    "limitations": [
+      "High-value dividers and analog RC filtering require board-level ADC calibration/dynamic verification. Long sampling does not remove the physical 69.6-328.6ms filter settling delay.",
+      "VREFINT is not a replacement for board divider calibration or an independently verified ADC error budget."
+    ],
+    "periodic_scan_configuration": {
+      "resolution_bits": 12,
+      "channel_mask_hex": "0x21FF",
+      "channel_order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        13
+      ],
+      "sequencer_configurable": false,
+      "scan_direction": "ascending",
+      "scan_period_ms_candidate": 10,
+      "auto_wait_candidate": true,
+      "low_frequency_trigger_required": true,
+      "low_frequency_trigger_bit": "ADC_CFGR2_LFTRIG (bit29)",
+      "idle_without_rearm_limit_us": 100,
+      "rearm_adc_clock_cycles": 2,
+      "notes": [
+        "The fixed-channel sequencer length equals the selected channel count, so 10 channels are valid; the 8-rank limit applies to fully configurable mode.",
+        "Configure ADC_CFGR2_LFTRIG while ADC disabled for 10ms periodic starts; do not leave rearm implicit.",
+        "After a sequencer configuration update, wait for ADC_ISR_CCRDY with timeout.",
+        "With auto-wait only the first conversion start inserts the rearm delay; polling should promptly consume each DR value and validate final EOS/ADSTART completion."
+      ]
+    }
+  },
+  "uart": {
+    "peripheral": "USART1",
+    "tx_port": "A",
+    "tx_pin": 9,
+    "tx_physical_pin": 19,
+    "rx_port": "A",
+    "rx_pin": 10,
+    "rx_physical_pin": 21,
+    "alternate_function": 1,
+    "pa11_pa12_remap": false,
+    "connector": "J5:1 TX,2 RX,3 GND"
+  },
+  "debug": {
+    "protocol": "SWD",
+    "swdio_physical_pin": 24,
+    "swclk_boot0_physical_pin": 25,
+    "nrst_physical_pin": 6,
+    "connector": "J4:1 3V3,2 SWDIO,3 SWCLK,4 NRST,5 GND",
+    "notes": [
+      "Do not reconfigure PA13/PA14 as general-purpose outputs.",
+      "R64 is a 10k pulldown on shared PA14-BOOT0/SWCLK; preserve existing wiring.",
+      "Boot option bytes must be read back on real hardware; the firmware build does not establish their configured values."
+    ]
+  },
+  "control_polarity": {
+    "CHG_DIS": {
+      "gpio": "PB3",
+      "assert": 1,
+      "effect": "Q1 pulls CHG_EN low; charging disabled"
+    },
+    "EFUSE1_RST": {
+      "gpio": "PB4",
+      "assert": 1,
+      "effect": "Q2 pulls EN1 low; keep low long enough for eFuse reset before release"
+    },
+    "EFUSE2_RST": {
+      "gpio": "PB5",
+      "assert": 1,
+      "effect": "Q3 pulls EN2 low; keep low long enough for eFuse reset before release"
+    },
+    "BOOST_DIS": {
+      "gpio": "PB6",
+      "assert": 1,
+      "effect": "Q4 pulls EN_BST low; boost disabled"
+    },
+    "LED_BKP": {
+      "gpio": "PB7",
+      "assert": 1,
+      "effect": "backup LED on"
+    },
+    "LED_FLT": {
+      "gpio": "PB8",
+      "assert": 1,
+      "effect": "fault LED on"
+    }
+  },
+  "reset_state_limitation": "External R54-R57 pull gate-control GPIOs low during MCU reset/unpowered state, so all four 2N7002 controls release their enable nets. Software disable actions begin only after GPIO initialization; this is not independent single-cell hardware protection.",
+  "errata_notes": [
+    "ES0487 2.5.2: write ADC_CFGR1 only while ADC disabled; otherwise RES resets to 12-bit.",
+    "ES0487 2.5.1: scan polling must account for EOC/DR timing; do not assume OVR catches every overrun.",
+    "ES0487 2.5.6: Rev Z (0x1001) ADC offset may exceed specification below 3V if CALFACT at endpoint; Rev Y (0x1003) unaffected by this entry. Keep ADC reference health separate from sample validity.",
+    "No hardware CRC/MPU/watchdog/option-byte or timing qualification follows from a pin-map audit."
+  ],
+  "sources": {
+    "datasheet": {
+      "url": "https://www.st.com/resource/en/datasheet/stm32g031k8.pdf",
+      "document": "DS12992 Rev 4, June 2025",
+      "sections": "Figure 7/p33; Tables 6,12,13,59,60"
+    },
+    "reference_manual": {
+      "url": "https://www.st.com/resource/en/reference_manual/rm0444-stm32g0x1-advanced-armbased-32bit-mcus-stmicroelectronics.pdf",
+      "document": "RM0444 Rev 6",
+      "sections": "ADC calibration, VREFINT and sampling sequence"
+    },
+    "official_pin_database": {
+      "url": "https://raw.githubusercontent.com/STMicroelectronics/STM32_open_pin_data/master/mcu/STM32G031K(4-6-8)Tx.xml"
+    },
+    "official_adc_header": {
+      "url": "https://raw.githubusercontent.com/STMicroelectronics/stm32g0xx-hal-driver/master/Inc/stm32g0xx_ll_adc.h",
+      "notes": "VREFINT calibration address/reference; internal channel 13; longest sample time; stabilization times"
+    },
+    "official_device_header": {
+      "url": "https://raw.githubusercontent.com/STMicroelectronics/cmsis-device-g0/master/Include/stm32g031xx.h"
+    },
+    "errata": {
+      "url": "https://www.st.com/resource/en/errata_sheet/es0487-stm32g031x4x6x8-device-errata-stmicroelectronics.pdf",
+      "document": "ES0487 Rev 6, September 2023",
+      "sections": "ADC 2.5.1-2.5.6; boot/debug 2.2.3/2.2.10"
+    }
+  }
+}

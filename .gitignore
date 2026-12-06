@@ -1,0 +1,29 @@
+# Local toolchains and virtual environments
+.tools/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Firmware build artifacts (keep firmware/prebuilt/ tracked)
+firmware/build/
+firmware/build_g030k6_actual/
+firmware/dist/
+firmware/tools/toolchain-info.json
+
+# KiCad temporary, lock, and backup files
+*.lck
+~*.kicad_*
+*-backups/
+hardware/kicad/.history/
+hardware/kicad/fp-info-cache
+
+# Editor and OS files
+.vscode/
+!firmware/.vscode/
+!firmware/.vscode/tasks.json
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+.env
